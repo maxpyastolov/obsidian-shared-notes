@@ -426,7 +426,7 @@ body.cmds-layout-wide main { padding-top: 3.5rem; }
 	position: relative; overflow: hidden; touch-action: none;
 	border: 1px solid var(--border); border-radius: 14px; height: 70vh; min-height: 320px;
 	background-color: var(--bg);
-	background-image: radial-gradient(circle, color-mix(in srgb, var(--muted) 35%, transparent) 1px, transparent 1.2px);
+	background-image: none;
 	background-size: 22px 22px;
 	cursor: grab; user-select: none;
 }
@@ -1433,7 +1433,9 @@ body.cmds-layout-wide main { padding-top: 3.5rem; }
 			var r = root.getBoundingClientRect();
 			if (e.ctrlKey || e.metaKey) {
 				e.preventDefault();
-				zoomAt(Math.exp(-e.deltaY * 0.0022), e.clientX - r.left, e.clientY - r.top);
+				var dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1);
+                var speed = /Mac/.test(navigator.platform) && !Number.isInteger(dy) ? 8 : 4;
+                zoomAt(Math.pow(2, -dy * speed / 300), e.clientX - r.left, e.clientY - r.top);
 			} else if (document.fullscreenElement === root) {
 				e.preventDefault();
 				tx -= e.deltaX; ty -= e.deltaY; apply();
