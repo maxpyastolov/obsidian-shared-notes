@@ -426,7 +426,7 @@ body.cmds-layout-wide main { padding-top: 3.5rem; }
 	position: relative; overflow: hidden; touch-action: none;
 	border: 1px solid var(--border); border-radius: 14px; height: 70vh; min-height: 320px;
 	background-color: var(--bg);
-	background-image: radial-gradient(circle, color-mix(in srgb, var(--muted) 35%, transparent) 1px, transparent 1.2px);
+	background-image: none;
 	background-size: 22px 22px;
 	cursor: grab; user-select: none;
 }
@@ -680,7 +680,7 @@ body.cmds-layout-wide main { padding-top: 3.5rem; }
 <div class="graph-legend"><span class="lg-link">Notes</span><span class="lg-tag">Tags</span></div></aside>
 
 <main>
-	<header class="cmds-doc-header"><h1 class="cmds-doc-title">Первый фотопрогулочный маршрут</h1></header><article id="note-content" class="markdown-rendered"><p dir="auto"><strong>ФОТОКЛУБ / ПРАКТИКА 01</strong> · 45 минут · Камера телефона</p>
+	<article id="note-content" class="markdown-rendered"><p dir="auto"><strong>ФОТОКЛУБ / ПРАКТИКА 01</strong> · 45 минут · Камера телефона</p>
 <h2 data-heading="Один квартал, три кадра" dir="auto">Один квартал, три кадра</h2>
 <p dir="auto">Представь, что друг никогда не бывал на твоей улице. Как показать ему характер этого места всего тремя фотографиями?</p>
 <div class="callout node-insert-event callout-tip" data-callout="tip" data-callout-fold="" data-callout-metadata="" dir="auto"><div class="callout-title"><div class="callout-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-flame"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"></path></svg></div><div class="callout-title-inner">Перед выходом</div></div><div class="callout-content">
@@ -723,6 +723,7 @@ body.cmds-layout-wide main { padding-top: 3.5rem; }
 <ul class="contains-task-list">
 <li class="task-list-item" data-task="" dir="auto"><input class="task-list-item-checkbox" type="checkbox" disabled="">Каждый снимок добавляет что-то новое</li>
 <li class="task-list-item" data-task="" dir="auto"><input class="task-list-item-checkbox" type="checkbox" disabled="">У серии есть название</li>
+<li class="task-list-item" data-task="" dir="auto"><input class="task-list-item-checkbox" type="checkbox" disabled="">Я выбрал кадр для обложки</li>
 </ul></article>
 </main>
 
@@ -737,7 +738,7 @@ body.cmds-layout-wide main { padding-top: 3.5rem; }
 
 
 
-<script type="text/plain" id="md-source">KirQpNCe0KLQntCa0JvQo9CRIC8g0J/QoNCQ0JrQotCY0JrQkCAwMSoqIMK3IDQ1INC80LjQvdGD0YIgwrcg0JrQsNC80LXRgNCwINGC0LXQu9C10YTQvtC90LAKCiMjINCe0LTQuNC9INC60LLQsNGA0YLQsNC7LCDRgtGA0Lgg0LrQsNC00YDQsAoK0J/RgNC10LTRgdGC0LDQstGMLCDRh9GC0L4g0LTRgNGD0LMg0L3QuNC60L7Qs9C00LAg0L3QtSDQsdGL0LLQsNC7INC90LAg0YLQstC+0LXQuSDRg9C70LjRhtC1LiDQmtCw0Log0L/QvtC60LDQt9Cw0YLRjCDQtdC80YMg0YXQsNGA0LDQutGC0LXRgCDRjdGC0L7Qs9C+INC80LXRgdGC0LAg0LLRgdC10LPQviDRgtGA0LXQvNGPINGE0L7RgtC+0LPRgNCw0YTQuNGP0LzQuD8KCj4gWyF0aXBdINCf0LXRgNC10LQg0LLRi9GF0L7QtNC+0LwKPiDQn9GA0L7RgtGA0Lgg0L7QsdGK0LXQutGC0LjQsiDQuCDQstC60LvRjtGH0Lgg0YHQtdGC0LrRgy4g0J7RgdGC0LDQstGMINC30YPQvCDQvdCwIDHDly4g0JTQu9GPINC60LDQttC00L7Qs9C+INC90L7QstC+0LPQviDRgNCw0LrRg9GA0YHQsCDQv9C+0L/RgNC+0LHRg9C5INGB0LTQtdC70LDRgtGMINC/0LDRgNGDINGI0LDQs9C+0LIuCgojIyDQn9C70LDQvSDQv9GA0L7Qs9GD0LvQutC4Cgp8INCS0YDQtdC80Y8gfCDQl9Cw0LTQsNGH0LAgfCDQp9GC0L4g0LjRgdC60LDRgtGMIHwKfCAtLS0gfCAtLS0gfCAtLS0gfAp8IDEwINC80LjQvdGD0YIgfCDQn9C+0LrQsNC30LDRgtGMINC80LXRgdGC0L4gfCDQm9C40L3QuNGOINC60YDRi9GILCDQuNC30LPQuNCxINGD0LvQuNGG0YsgfAp8IDE1INC80LjQvdGD0YIgfCDQn9C+0LnQvNCw0YLRjCDQtNCy0LjQttC10L3QuNC1IHwg0KLQtdC90Ywg0LLQtdC70L7RgdC40L/QtdC00LjRgdGC0LAsINCy0LfQu9GR0YIg0L/RgtC40YYgfAp8IDEwINC80LjQvdGD0YIgfCDQndCw0LnRgtC4INC00LXRgtCw0LvRjCB8INCe0YLRgNCw0LbQtdC90LjQtSDQsiDQstC40YLRgNC40L3QtSwg0L3QvtC80LXRgCDQtNC+0LzQsCB8CnwgMTAg0LzQuNC90YPRgiB8INCh0L7QsdGA0LDRgtGMINGB0LXRgNC40Y4gfCDQntCx0YnQuNC5INGG0LLQtdGCINC40LvQuCDQv9C+0LLRgtC+0YDRj9GO0YnRg9GO0YHRjyDRhNC+0YDQvNGDIHwKCiMjINCa0LDQuiDQstGL0LHRgNCw0YLRjCDRhNC40L3QsNC70YzQvdGL0Lkg0LrQsNC00YAKCtCg0LDQt9C70L7QttC4INGC0YDQuCDRgdC90LjQvNC60LAg0YDRj9C00L7QvC4g0JfQsNC60YDQvtC5INC/0L7RgdC70LXQtNC90LjQuSDQv9Cw0LvRjNGG0LXQvC4gKirQp9GC0L4g0L/QvtGC0LXRgNGP0LvQsCDQuNGB0YLQvtGA0LjRjz8qKiDQldGB0LvQuCDQvdC40YfQtdCz0L4g0L3QtSDQuNC30LzQtdC90LjQu9C+0YHRjCwg0L/QvtC/0YDQvtCx0YPQuSDQtNGA0YPQs9GD0Y4g0LTQtdGC0LDQu9GMLgoKLSBbIF0g0JrQsNC20LTRi9C5INGB0L3QuNC80L7QuiDQtNC+0LHQsNCy0LvRj9C10YIg0YfRgtC+LdGC0L4g0L3QvtCy0L7QtQotIFsgXSDQoyDRgdC10YDQuNC4INC10YHRgtGMINC90LDQt9Cy0LDQvdC40LUK</script>
+<script type="text/plain" id="md-source">KirQpNCe0KLQntCa0JvQo9CRIC8g0J/QoNCQ0JrQotCY0JrQkCAwMSoqIMK3IDQ1INC80LjQvdGD0YIgwrcg0JrQsNC80LXRgNCwINGC0LXQu9C10YTQvtC90LAKCiMjINCe0LTQuNC9INC60LLQsNGA0YLQsNC7LCDRgtGA0Lgg0LrQsNC00YDQsAoK0J/RgNC10LTRgdGC0LDQstGMLCDRh9GC0L4g0LTRgNGD0LMg0L3QuNC60L7Qs9C00LAg0L3QtSDQsdGL0LLQsNC7INC90LAg0YLQstC+0LXQuSDRg9C70LjRhtC1LiDQmtCw0Log0L/QvtC60LDQt9Cw0YLRjCDQtdC80YMg0YXQsNGA0LDQutGC0LXRgCDRjdGC0L7Qs9C+INC80LXRgdGC0LAg0LLRgdC10LPQviDRgtGA0LXQvNGPINGE0L7RgtC+0LPRgNCw0YTQuNGP0LzQuD8KCj4gWyF0aXBdINCf0LXRgNC10LQg0LLRi9GF0L7QtNC+0LwKPiDQn9GA0L7RgtGA0Lgg0L7QsdGK0LXQutGC0LjQsiDQuCDQstC60LvRjtGH0Lgg0YHQtdGC0LrRgy4g0J7RgdGC0LDQstGMINC30YPQvCDQvdCwIDHDly4g0JTQu9GPINC60LDQttC00L7Qs9C+INC90L7QstC+0LPQviDRgNCw0LrRg9GA0YHQsCDQv9C+0L/RgNC+0LHRg9C5INGB0LTQtdC70LDRgtGMINC/0LDRgNGDINGI0LDQs9C+0LIuCgojIyDQn9C70LDQvSDQv9GA0L7Qs9GD0LvQutC4Cgp8INCS0YDQtdC80Y8gfCDQl9Cw0LTQsNGH0LAgfCDQp9GC0L4g0LjRgdC60LDRgtGMIHwKfCAtLS0gfCAtLS0gfCAtLS0gfAp8IDEwINC80LjQvdGD0YIgfCDQn9C+0LrQsNC30LDRgtGMINC80LXRgdGC0L4gfCDQm9C40L3QuNGOINC60YDRi9GILCDQuNC30LPQuNCxINGD0LvQuNGG0YsgfAp8IDE1INC80LjQvdGD0YIgfCDQn9C+0LnQvNCw0YLRjCDQtNCy0LjQttC10L3QuNC1IHwg0KLQtdC90Ywg0LLQtdC70L7RgdC40L/QtdC00LjRgdGC0LAsINCy0LfQu9GR0YIg0L/RgtC40YYgfAp8IDEwINC80LjQvdGD0YIgfCDQndCw0LnRgtC4INC00LXRgtCw0LvRjCB8INCe0YLRgNCw0LbQtdC90LjQtSDQsiDQstC40YLRgNC40L3QtSwg0L3QvtC80LXRgCDQtNC+0LzQsCB8CnwgMTAg0LzQuNC90YPRgiB8INCh0L7QsdGA0LDRgtGMINGB0LXRgNC40Y4gfCDQntCx0YnQuNC5INGG0LLQtdGCINC40LvQuCDQv9C+0LLRgtC+0YDRj9GO0YnRg9GO0YHRjyDRhNC+0YDQvNGDIHwKCiMjINCa0LDQuiDQstGL0LHRgNCw0YLRjCDRhNC40L3QsNC70YzQvdGL0Lkg0LrQsNC00YAKCtCg0LDQt9C70L7QttC4INGC0YDQuCDRgdC90LjQvNC60LAg0YDRj9C00L7QvC4g0JfQsNC60YDQvtC5INC/0L7RgdC70LXQtNC90LjQuSDQv9Cw0LvRjNGG0LXQvC4gKirQp9GC0L4g0L/QvtGC0LXRgNGP0LvQsCDQuNGB0YLQvtGA0LjRjz8qKiDQldGB0LvQuCDQvdC40YfQtdCz0L4g0L3QtSDQuNC30LzQtdC90LjQu9C+0YHRjCwg0L/QvtC/0YDQvtCx0YPQuSDQtNGA0YPQs9GD0Y4g0LTQtdGC0LDQu9GMLgoKLSBbIF0g0JrQsNC20LTRi9C5INGB0L3QuNC80L7QuiDQtNC+0LHQsNCy0LvRj9C10YIg0YfRgtC+LdGC0L4g0L3QvtCy0L7QtQotIFsgXSDQoyDRgdC10YDQuNC4INC10YHRgtGMINC90LDQt9Cy0LDQvdC40LUKLSBbIF0g0K8g0LLRi9Cx0YDQsNC7INC60LDQtNGAINC00LvRjyDQvtCx0LvQvtC20LrQuAo=</script>
 
 
 <script type="module">
