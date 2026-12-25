@@ -850,13 +850,11 @@ body.cmds-layout-wide main { padding-top: 3.5rem; }
 <a class="internal-link" href="Быть уязвимым = быть сильным" data-href="Быть уязвимым = быть сильным" target="_blank" rel="noopener nofollow">Быть уязвимым = быть сильным</a></p></div></div></div></div></article>
 </main>
 
-<footer class="cmds-meta">
-	
-	<a href="https://cmdspace.work" target="_blank" rel="noopener"><img src="https://cmdspace.work/assets/logos/cmds-logo-round.png" alt="CMDSPACE"></a>
-	<span>Shared via <a href="https://github.com/johnfkoo951/cmds-share" target="_blank" rel="noopener">CMDS Share</a></span>
-	<span class="cmds-theme-note">Theme: CMDS</span>
-	
-</footer>
+<style id="max-canvas-view">
+body.cmds-kind-canvas, body.cmds-kind-canvas main, body.cmds-kind-canvas #note-content {margin:0!important;padding:0!important;max-width:none!important;overflow:hidden!important}
+body.cmds-kind-canvas #note-content .cmds-canvas {position:fixed!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;border:none!important;border-radius:0!important;box-shadow:none!important}
+body.cmds-kind-canvas .cmds-canvas-hint { display:none!important }
+</style>
 
 
 
@@ -1565,10 +1563,6 @@ body.cmds-layout-wide main { padding-top: 3.5rem; }
 		}
 		function center() { var r = root.getBoundingClientRect(); return [r.width / 2, r.height / 2]; }
 
-		// size the viewport to the board's aspect ratio (within limits)
-		var width = root.getBoundingClientRect().width || 800;
-		root.style.height = Math.max(320, Math.min(window.innerHeight * 0.78, H * Math.min(width / W, 1) + 24)) + 'px';
-
 		var ui = document.createElement('div');
 		ui.className = 'cmds-canvas-ui';
 		[['minus', ko ? '축소' : 'Zoom out', function() { var c = center(); zoomAt(1 / 1.25, c[0], c[1]); }],
@@ -1597,7 +1591,9 @@ body.cmds-layout-wide main { padding-top: 3.5rem; }
 				var dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1);
                 var speed = /Mac/.test(navigator.platform) && !Number.isInteger(dy) ? 8 : 4;
                 zoomAt(Math.pow(2, -dy * speed / 300), e.clientX - r.left, e.clientY - r.top);
-			} else if (document.fullscreenElement === root) {
+			} else {
+                var card = e.target.closest('.cv-body');
+                if (card && card.scrollHeight > card.clientHeight && (e.deltaY < 0 ? card.scrollTop > 0 : card.scrollTop + card.clientHeight < card.scrollHeight - 1)) return;
 				e.preventDefault();
 				tx -= e.deltaX; ty -= e.deltaY; apply();
 			}
