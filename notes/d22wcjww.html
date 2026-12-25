@@ -647,6 +647,19 @@ body.cmds-layout-wide main { padding-top: 3.5rem; }
 #note-content input[type="checkbox"]::before,
 #note-content input[type="checkbox"]::after { content: none !important; display: none !important; }
 </style>
+<style id="max-canvas-view">
+body.cmds-kind-canvas, body.cmds-kind-canvas main, body.cmds-kind-canvas #note-content {margin:0!important;padding:0!important;max-width:none!important;overflow:hidden!important}
+body.cmds-kind-canvas #note-content .cmds-canvas {position:fixed!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;border:none!important;border-radius:0!important;box-shadow:none!important}
+body.cmds-kind-canvas .cmds-canvas-hint { display:none!important }
+
+#note-content .cmds-canvas {background-image:none!important;touch-action:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#note-content .cmds-canvas .cv-body {overflow:visible!important;cursor:inherit;line-height:1.42;padding:12px 15px;overflow-wrap:anywhere}
+#note-content .cmds-canvas .cv-body :is(p,ul,ol,blockquote,pre) {margin-block:.45em}
+#note-content .cmds-canvas .cv-body :is(pre,code) {white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+#note-content .cmds-canvas .cv-body img {max-width:100%;height:auto}
+#note-content .cmds-canvas .cv-file-label {overflow:visible;text-overflow:clip}
+#note-content .cmds-canvas-world, #note-content .cmds-canvas-world * {user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none}
+</style>
 </head>
 <body class="cmds-kind-canvas cmds-layout-wide">
 <script>
@@ -689,11 +702,7 @@ body.cmds-layout-wide main { padding-top: 3.5rem; }
 <p dir="auto">Собери серию и придумай название из двух слов. Какой снимок станет обложкой?</p></div></div></div></div></article>
 </main>
 
-<style id="max-canvas-view">
-body.cmds-kind-canvas, body.cmds-kind-canvas main, body.cmds-kind-canvas #note-content {margin:0!important;padding:0!important;max-width:none!important;overflow:hidden!important}
-body.cmds-kind-canvas #note-content .cmds-canvas {position:fixed!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;border:none!important;border-radius:0!important;box-shadow:none!important}
-body.cmds-kind-canvas .cmds-canvas-hint { display:none!important }
-</style>
+
 
 
 
@@ -1431,25 +1440,53 @@ body.cmds-kind-canvas .cmds-canvas-hint { display:none!important }
                 var speed = /Mac/.test(navigator.platform) && !Number.isInteger(dy) ? 8 : 4;
                 zoomAt(Math.pow(2, -dy * speed / 300), e.clientX - r.left, e.clientY - r.top);
 			} else {
-                var card = e.target.closest('.cv-body');
-                if (card && card.scrollHeight > card.clientHeight && (e.deltaY < 0 ? card.scrollTop > 0 : card.scrollTop + card.clientHeight < card.scrollHeight - 1)) return;
-				e.preventDefault();
+                e.preventDefault();
 				tx -= e.deltaX; ty -= e.deltaY; apply();
 			}
 		}, { passive: false });
 
-		var pointers = {}, last = null, pinch = null;
+		var pointers = {}, last = null, pinch = null, start, dragged=false;
+        root.addEventListener('click',function(e){
+            if (dragged && e.detail && !e.target.closest('.cmds-canvas-ui')) {e.preventDefault();e.stopImmediatePropagation();}
+        },true);
+        root.addEventListener('dragstart',function(e){e.preventDefault()});
+        function sizeCards(){
+            root.querySelectorAll('.cv-body,.cv-file-label').forEach(function(c){
+                function fits(z){
+                    c.style.zoom=z;
+                    return c.scrollHeight<=c.clientHeight && c.scrollWidth<=c.clientWidth;
+                }
+                if(fits(1))return;
+                var lo=0.01,hi=1;
+                for(var i=0;i<10;i++){
+                    var mid=(lo+hi)/2;
+                    if(fits(mid))lo=mid;else hi=mid;
+                }
+                fits(lo*0.985);
+            });
+        }
+        sizeCards();
+        if(document.fonts)document.fonts.ready.then(sizeCards);
+        var pending;
+        function queueSize(){cancelAnimationFrame(pending);pending=requestAnimationFrame(sizeCards)}
+        root.addEventListener('load',queueSize,true);
+        window.addEventListener('resize',queueSize);
+        new MutationObserver(queueSize).observe(world,{subtree:true,childList:true,characterData:true});
+
 		root.addEventListener('pointerdown', function(e) {
-			// let text selection, links, and scrolling work inside cards
-			if (e.target.closest('.cv-body, a')) return;
-			pointers[e.pointerId] = [e.clientX, e.clientY];
-			root.setPointerCapture(e.pointerId);
+			if(e.button!==0||e.target.closest('.cmds-canvas-ui'))return;
+            dragged=Object.keys(pointers).length>0;
+            start=[e.clientX,e.clientY];
+            pointers[e.pointerId] = [e.clientX, e.clientY];
+			(e.target.closest('a')||root).setPointerCapture(e.pointerId);
 			root.classList.add('dragging');
 			last = [e.clientX, e.clientY];
 			hint.style.display = 'none';
 		});
 		root.addEventListener('pointermove', function(e) {
 			if (!pointers[e.pointerId]) return;
+            if(!dragged && Math.hypot(e.clientX-start[0],e.clientY-start[1])<4)return;
+            dragged=true;
 			pointers[e.pointerId] = [e.clientX, e.clientY];
 			var ids = Object.keys(pointers);
 			if (ids.length === 2) {
@@ -1464,14 +1501,14 @@ body.cmds-kind-canvas .cmds-canvas-hint { display:none!important }
 			last = [e.clientX, e.clientY];
 		});
 		function up(e) {
-			delete pointers[e.pointerId];
+			if(!pointers[e.pointerId])return; delete pointers[e.pointerId];
 			pinch = null;
 			var ids = Object.keys(pointers);
 			last = ids.length ? pointers[ids[0]] : null;
 			if (!ids.length) root.classList.remove('dragging');
 		}
 		root.addEventListener('pointerup', up);
-		root.addEventListener('pointercancel', up);
+		root.addEventListener('pointercancel', up);root.addEventListener('lostpointercapture',up);
 		document.addEventListener('fullscreenchange', function() { requestAnimationFrame(fit); });
 		window.addEventListener('resize', function() { requestAnimationFrame(fit); });
 		fit();
